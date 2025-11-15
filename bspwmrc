@@ -1,0 +1,24 @@
+#! /bin/sh
+
+xrandr --output eDP --primary --mode 1920x1080 --pos 0x0 --rotate normal
+xrandr --output HDMI-A-0  --mode 1920x1080 --rotate left --left-of eDP
+
+xsetroot -cursor_name left_ptr
+
+polybar  &
+
+setxkbmap -layout us -variant intl
+
+nitrogen --restore &
+
+~/.config/polybar/launch.sh &
+
+pgrep -x sxhkd > /dev/null || sxhkd &
+
+bspc config desktop_history_size 10
+bspc config focused_border_color "#27F5DA"
+bspc config window_gap          12
+bspc config split_ratio          0.52
+
+bspc monitor eDP -d I II III IV V VI
+bspc monitor HDMI-A-0 -d VII VIII IX X
